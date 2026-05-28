@@ -4,6 +4,297 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ACMATIX — Discord Templates & Bots</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACMATIX — Discord Templates & Bots</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #17171f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --accent: #7c5cff;
+    --accent-glow: rgba(124,92,255,0.35);
+    --accent2: #00e5a0;
+    --text: #f0efff;
+    --muted: #888897;
+    --tag-bg: rgba(124,92,255,0.12);
+    --tag-color: #b39aff;
+    --discord: #5865F2;
+    --discord-glow: rgba(88,101,242,0.45);
+  }
+
+  /* 2. FORCE INTER ON EVERY SINGLE ELEMENT */
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: 'Inter', sans-serif !important; 
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    /* 3. TIGHTEN LETTER SPACING FOR THAT PREMIUM TECH SITE VIBE */
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,92,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,92,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: rgba(10,10,15,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 1px; /* Decreased tracking slightly to compliment Inter */
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+  }
+
+  .logo-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent2);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+    box-shadow: 0 0 8px var(--accent2);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: #fff !important;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+
+  .nav-cta:hover {
+    background: #6d4ef5 !important;
+    transform: translateY(-1px);
+  }
+
+  /* ── DISCORD CONTACT BUTTON (NAV) ── */
+  .discord-contact-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    background: rgba(88,101,242,0.15);
+    border: 1px solid rgba(88,101,242,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    flex-shrink: 0;
+  }
+
+  .discord-contact-btn:hover {
+    background: rgba(88,101,242,0.28);
+    border-color: rgba(88,101,242,0.6);
+    box-shadow: 0 0 16px var(--discord-glow);
+    transform: translateY(-1px);
+  }
+
+  .discord-contact-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: #5865F2;
+  }
+
+  .discord-tooltip {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface2);
+    border: 1px solid var(--border-hover);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .discord-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border-hover);
+    border-left: 1px solid var(--border-hover);
+    rotate: 45deg;
+  }
+
+  .discord-contact-btn:hover .discord-tooltip { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 90px 7% 80px;
+    min-height: 88vh;
+  }
+
+  .hero-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--tag-bg);
+    border: 1px solid rgba(124,92,255,0.25);
+    color: var(--tag-color);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-size: clamp(36px, 5.5vw, 68px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em; /* Crisp, overlapping headline look */
+    margin-bottom: 22px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 0 44px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    display: block;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -192,8 +483,24 @@
   .hero {
     position: relative;
     z-index: 1;
-    text-align: center;
-    padding: 100px 5% 80px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    padding: 90px 7% 80px;
+    min-height: 88vh;
+  }
+
+  .hero-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .hero-badge {
@@ -222,7 +529,7 @@
 
   h1 {
     font-family: 'Syne', sans-serif;
-    font-size: clamp(40px, 7vw, 76px);
+    font-size: clamp(36px, 5.5vw, 68px);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -2px;
@@ -235,18 +542,17 @@
   }
 
   .hero-sub {
-    font-size: 17px;
+    font-size: 16px;
     color: var(--muted);
-    max-width: 500px;
-    margin: 0 auto 44px;
+    max-width: 480px;
+    margin: 0 0 44px;
     font-weight: 300;
     line-height: 1.7;
   }
 
   .hero-stats {
     display: flex;
-    justify-content: center;
-    gap: 48px;
+    gap: 40px;
     flex-wrap: wrap;
   }
 
@@ -260,6 +566,279 @@
   .stat-label {
     font-size: 13px;
     color: var(--muted);
+  }
+
+  /* ── HERO IMAGE CARD ── */
+  .hero-image-card {
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 16/11;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  }
+
+  .hero-image-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 40% 20%, rgba(124,92,255,0.12), transparent 60%);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-discord-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+  }
+
+  .hdp-sidebar {
+    width: 22%;
+    background: #202225;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .hdp-server-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--accent);
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .hdp-ch {
+    height: 5px;
+    border-radius: 3px;
+    margin: 3px 10px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .hdp-ch.active { background: rgba(255,255,255,0.22); }
+  .hdp-ch.w80 { width: 80%; }
+  .hdp-ch.w60 { width: 60%; }
+  .hdp-ch.w50 { width: 50%; }
+  .hdp-ch.w40 { width: 40%; }
+
+  .hdp-section-label {
+    height: 4px;
+    width: 45%;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.04);
+    margin: 8px 10px 4px;
+  }
+
+  .hdp-main {
+    flex: 1;
+    background: #36393f;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hdp-topbar {
+    height: 36px;
+    background: #36393f;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .hdp-topbar-hash {
+    color: rgba(255,255,255,0.25);
+    font-size: 14px;
+  }
+
+  .hdp-topbar-name {
+    height: 5px;
+    width: 80px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .hdp-messages {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hdp-msg {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .hdp-av {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .hdp-msg-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .hdp-name-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .hdp-text-bar {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .hdp-embed {
+    margin-top: 4px;
+    background: rgba(0,0,0,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .hdp-embed-title {
+    height: 5px;
+    width: 70px;
+    border-radius: 2px;
+    background: rgba(124,92,255,0.6);
+  }
+
+  .hdp-embed-line {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .hdp-input {
+    height: 36px;
+    background: rgba(0,0,0,0.2);
+    margin: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .hdp-input-bar {
+    height: 4px;
+    width: 40%;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hdp-members {
+    width: 16%;
+    background: #2f3136;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .hdp-member {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .hdp-m-av {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hdp-m-name {
+    height: 4px;
+    flex: 1;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* floating badges on hero card */
+  .hero-float-badge {
+    position: absolute;
+    z-index: 2;
+    background: var(--surface);
+    border: 1px solid var(--border-hover);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+
+  @keyframes floatBadge {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero-float-badge.top-left {
+    top: 20px;
+    left: 20px;
+    animation-delay: 0s;
+  }
+
+  .hero-float-badge.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    animation-delay: 2s;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 5% 50px;
+      min-height: auto;
+      gap: 40px;
+    }
+    .hero-sub { margin: 0 auto 44px; }
+    .hero-stats { justify-content: center; }
+    .hero-right { width: 100%; }
   }
 
   /* ── SECTION ── */
@@ -697,10 +1276,16 @@
   }
 
   /* ── FEATURES ── */
+  .features-section {
+    text-align: center;
+  }
+
   .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
   }
 
   .feature-card {
@@ -985,21 +1570,118 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">Premium Discord Templates & Bots</div>
-  <h1>Build your<br><em>perfect server</em></h1>
-  <p class="hero-sub">Professionally crafted Discord templates and custom bots for communities, gaming servers, studios, and more.</p>
-  <div class="hero-stats">
-    <div class="stat">
-      <span class="stat-num">50+</span>
-      <span class="stat-label">Templates</span>
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-badge">Premium Discord Templates & Bots</div>
+    <h1>Build your<br><em>perfect server</em></h1>
+    <p class="hero-sub">Professionally crafted Discord templates and custom bots for communities, gaming servers, studios, and more.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Templates</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2.1k</span>
+        <span class="stat-label">Happy Buyers</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5★</span>
+        <span class="stat-label">Avg Rating</span>
+      </div>
     </div>
-    <div class="stat">
-      <span class="stat-num">2.1k</span>
-      <span class="stat-label">Happy Buyers</span>
-    </div>
-    <div class="stat">
-      <span class="stat-num">5★</span>
-      <span class="stat-label">Avg Rating</span>
+  </div>
+
+  <!-- RIGHT — Discord preview card -->
+  <div class="hero-right">
+    <div class="hero-image-card">
+      <!-- Floating badges -->
+      <div class="hero-float-badge top-left">
+        <div class="badge-dot" style="background:#00e5a0;box-shadow:0 0 6px #00e5a0;"></div>
+        <span style="color:var(--text);">Server live</span>
+      </div>
+      <div class="hero-float-badge bottom-right">
+        <div class="badge-dot" style="background:#7c5cff;box-shadow:0 0 6px #7c5cff;"></div>
+        <span style="color:var(--text);">Template applied ✓</span>
+      </div>
+
+      <div class="hero-discord-preview">
+        <!-- Sidebar -->
+        <div class="hdp-sidebar">
+          <div class="hdp-server-icon">AC</div>
+          <div class="hdp-section-label"></div>
+          <div class="hdp-ch active w80"></div>
+          <div class="hdp-ch w60"></div>
+          <div class="hdp-ch w50"></div>
+          <div class="hdp-section-label"></div>
+          <div class="hdp-ch w80"></div>
+          <div class="hdp-ch w40"></div>
+          <div class="hdp-ch w60"></div>
+          <div class="hdp-section-label"></div>
+          <div class="hdp-ch w50"></div>
+          <div class="hdp-ch w80"></div>
+          <div class="hdp-ch w60"></div>
+          <div class="hdp-ch w40"></div>
+        </div>
+
+        <!-- Main chat -->
+        <div class="hdp-main">
+          <div class="hdp-topbar">
+            <span class="hdp-topbar-hash" style="color:rgba(255,255,255,0.3);font-size:15px;">#</span>
+            <div class="hdp-topbar-name"></div>
+          </div>
+          <div class="hdp-messages">
+            <div class="hdp-msg">
+              <div class="hdp-av" style="background:#7c5cff;"></div>
+              <div class="hdp-msg-content">
+                <div class="hdp-name-bar" style="width:50px;background:rgba(124,92,255,0.5);"></div>
+                <div class="hdp-text-bar" style="width:120px;"></div>
+                <div class="hdp-text-bar" style="width:90px;"></div>
+                <div class="hdp-embed">
+                  <div class="hdp-embed-title"></div>
+                  <div class="hdp-embed-line" style="width:90%;"></div>
+                  <div class="hdp-embed-line" style="width:70%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hdp-msg">
+              <div class="hdp-av" style="background:#00e5a0;"></div>
+              <div class="hdp-msg-content">
+                <div class="hdp-name-bar" style="width:40px;background:rgba(0,229,160,0.5);"></div>
+                <div class="hdp-text-bar" style="width:100px;"></div>
+              </div>
+            </div>
+            <div class="hdp-msg">
+              <div class="hdp-av" style="background:#ff5c5c;"></div>
+              <div class="hdp-msg-content">
+                <div class="hdp-name-bar" style="width:55px;background:rgba(255,92,92,0.5);"></div>
+                <div class="hdp-text-bar" style="width:130px;"></div>
+                <div class="hdp-text-bar" style="width:80px;"></div>
+              </div>
+            </div>
+            <div class="hdp-msg">
+              <div class="hdp-av" style="background:#f5a623;"></div>
+              <div class="hdp-msg-content">
+                <div class="hdp-name-bar" style="width:45px;background:rgba(245,166,35,0.5);"></div>
+                <div class="hdp-text-bar" style="width:110px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hdp-input">
+            <div class="hdp-input-bar"></div>
+          </div>
+        </div>
+
+        <!-- Members list -->
+        <div class="hdp-members">
+          <div class="hdp-m-name" style="width:60%;height:3px;background:rgba(255,255,255,0.06);margin-bottom:4px;"></div>
+          <div class="hdp-member"><div class="hdp-m-av" style="background:#7c5cff;"></div><div class="hdp-m-name"></div></div>
+          <div class="hdp-member"><div class="hdp-m-av" style="background:#00e5a0;"></div><div class="hdp-m-name"></div></div>
+          <div class="hdp-member"><div class="hdp-m-av" style="background:#ff5c5c;"></div><div class="hdp-m-name"></div></div>
+          <div class="hdp-m-name" style="width:60%;height:3px;background:rgba(255,255,255,0.06);margin:6px 0 4px;"></div>
+          <div class="hdp-member"><div class="hdp-m-av" style="background:#aaa;"></div><div class="hdp-m-name"></div></div>
+          <div class="hdp-member"><div class="hdp-m-av" style="background:#888;"></div><div class="hdp-m-name"></div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1278,7 +1960,7 @@
 <hr class="section-divider">
 
 <!-- FEATURES -->
-<section class="section" id="features">
+<section class="section features-section" id="features">
   <h2 class="section-title" style="text-align:center;margin-bottom:16px;">Why buy from ACMATIX?</h2>
   <p style="text-align:center;color:var(--muted);font-size:15px;max-width:440px;margin:0 auto 48px;">Every product is built for real communities, not just screenshots.</p>
   <div class="features-grid">
